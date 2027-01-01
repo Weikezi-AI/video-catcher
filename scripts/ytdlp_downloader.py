@@ -94,6 +94,8 @@ def _run_ytdlp_args(
             input=json.dumps({"argv": argv}),
             capture_output=True,
             text=True,
+            encoding="utf-8",
+            errors="replace",
             timeout=timeout,
         )
     if prefer_python_module:
@@ -103,12 +105,14 @@ def _run_ytdlp_args(
             [sys.executable, "-m", "yt_dlp", *argv],
             capture_output=True,
             text=True,
+            encoding="utf-8",
+            errors="replace",
             timeout=timeout,
         )
     base = _base_cmd()
     if not base:
         raise RuntimeError("yt-dlp not installed")
-    return subprocess.run([*base, *argv], capture_output=True, text=True, timeout=timeout)
+    return subprocess.run([*base, *argv], capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=timeout)
 
 
 def probe_ytdlp(

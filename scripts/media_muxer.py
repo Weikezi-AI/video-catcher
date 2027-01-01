@@ -45,7 +45,7 @@ def mux_video_audio(video_path: Path, audio_path: Path, *, timeout: int = 900) -
     for label, target, codecs in attempts:
         cmd = [*common, *codecs, str(target)]
         try:
-            proc = subprocess.run(cmd, capture_output=True, text=True, timeout=timeout)
+            proc = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=timeout)
         except Exception as exc:  # noqa: BLE001
             last_error = str(exc)[:220]
             continue
