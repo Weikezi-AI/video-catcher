@@ -76,7 +76,7 @@ def _node_major() -> int:
     if not node:
         return 0
     try:
-        proc = subprocess.run([node, "--version"], capture_output=True, text=True, timeout=10)
+        proc = subprocess.run([node, "--version"], capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=10)
     except Exception:
         return 0
     match = re.search(r"v?(\d+)", (proc.stdout or proc.stderr or "").strip())
@@ -175,6 +175,8 @@ def ensure_bgutil_server(*, timeout: int = 600) -> tuple[Path | None, str]:
                 cwd=staged,
                 capture_output=True,
                 text=True,
+                encoding="utf-8",
+                errors="replace",
                 timeout=timeout,
             )
             if install.returncode != 0:
@@ -185,6 +187,8 @@ def ensure_bgutil_server(*, timeout: int = 600) -> tuple[Path | None, str]:
                 cwd=staged,
                 capture_output=True,
                 text=True,
+                encoding="utf-8",
+                errors="replace",
                 timeout=timeout,
             )
             if build.returncode != 0 or not (staged / "build" / "main.js").is_file():

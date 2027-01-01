@@ -133,7 +133,7 @@ def download_stream_ffmpeg(
     start = time.monotonic()
     proc: subprocess.Popen[str] | None = None
     try:
-        proc = subprocess.Popen(cmd, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE, text=True)
+        proc = subprocess.Popen(cmd, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE, text=True, encoding="utf-8", errors="replace")
         while proc.poll() is None:
             if time.monotonic() - start > timeout:
                 proc.kill()

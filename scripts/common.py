@@ -107,7 +107,7 @@ def export_browser_cookies(browser_spec: str, path: Path, *, timeout: int = 90) 
     path.parent.mkdir(parents=True, exist_ok=True)
     cmd = [*base, "--ignore-config", "--cookies-from-browser", browser_spec, "--cookies", str(path)]
     try:
-        proc = subprocess.run(cmd, capture_output=True, text=True, timeout=timeout)
+        proc = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=timeout)
     except Exception as exc:  # noqa: BLE001
         return False, f"browser cookie export failed: {str(exc)[:160]}"
     if path.is_file() and path.stat().st_size > 0:

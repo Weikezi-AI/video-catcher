@@ -35,7 +35,7 @@ def node_major() -> int:
     if not node:
         return 0
     try:
-        proc = subprocess.run([node, "--version"], capture_output=True, text=True, timeout=10)
+        proc = subprocess.run([node, "--version"], capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=10)
     except Exception:
         return 0
     match = re.search(r"v?(\d+)", (proc.stdout or proc.stderr or "").strip())

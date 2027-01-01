@@ -18,7 +18,7 @@ def verify_video(path: Path, *, timeout: int = 30) -> tuple[bool | None, str, di
         ffprobe, "-v", "error", "-show_streams", "-show_format", "-of", "json", str(path)
     ]
     try:
-        proc = subprocess.run(cmd, capture_output=True, text=True, timeout=timeout)
+        proc = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=timeout)
     except Exception as exc:  # noqa: BLE001
         return False, f"ffprobe failed: {str(exc)[:160]}", {}
     if proc.returncode != 0:
